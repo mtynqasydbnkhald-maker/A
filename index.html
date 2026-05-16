@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأنيق فون للجوالات | Elegant Phone</title>
+    
+    <!-- تحسينات الـ SEO والأرشفة العالمية -->
+    <meta name="description" content="حلول تقنية متكاملة للهواتف الذكية والخدمات الرقمية. بيع هواتف، صيانة احترافية، برمجة متقدمة، ولواصق هيدروجين.">
+    <meta name="keywords" content="الأنيق فون, جوالات, صيانة جوالات, برمجة شبكات, لواصق هيدروجين, إكسسوارات, اليمن, سعيد سوفت">
+    <meta name="author" content="SAEED SOFT">
+    <meta property="og:title" content="الأنيق فون للجوالات — حلول تقنية متكاملة">
+    <meta property="og:description" content="الموقع الرسمي لمحل الأنيق فون لخدمات الهواتف الذكية والصيانة والبرمجة الاحترافية.">
+    <meta property="og:type" content="website">
+
+    <!-- الخطوط وأيقونات المظهر الاحترافي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* أنظمة ألوان المتجر الثنائية (Dark / Light) المتوافقة مع الشعار */
+        :root {
+            /* ثيم الوضع الداكن الافتراضي (Dark Mode) */
+            --bg-main: #060608;
+            --bg-card: rgba(15, 15, 22, 0.7);
+            --bg-nav: rgba(6, 6, 8, 0.75);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --primary-neon: #00f0ff;
+            --secondary-neon: #d946ef;
+            --border-color: rgba(255, 255, 255, 0.07);
+            --glow-opacity: 0.15;
+            --font-ar: 'Cairo', sans-serif;
+            --font-en: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        [data-theme="light"] {
+            /* ثيم الوضع الفاتح المتناسق (Light Mode) */
+            --bg-main: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --bg-nav: rgba(248, 25a, 252, 0.8);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary-neon: #0284c7;
+            --secondary-neon: #c026d3;
+            --border-color: rgba(0, 0, 0, 0.06);
+            --glow-opacity: 0.05;
+        }
+
+        /* تصفير الإعدادات الافتراضية والتنسيق العام */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-ar);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        html[lang="en"] body {
+            font-family: var(--font-en);
+        }
+
+        /* التبديل بين اللغتين برمجياً عبر الـ CSS بقوة وسرعة */
+        html[lang="ar"] [lang="en"] { display: none !important; }
+        html[lang="en"] [lang="ar"] { display: none !important; }
+
+        /* العناصر المتحركة الفاخرة في الخلفية (Ambient Glowing Tech Orbs) */
+        .bg-glow-container {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .glow-orb {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: var(--glow-opacity);
+            animation: floatingGlow 12s infinite alternate ease-in-out;
+        }
+
+        .glow-orb-1 {
+            background: var(--primary-neon);
+            top: -10%;
+            right: -10%;
+        }
+
+        .glow-orb-2 {
+            background: var(--secondary-neon);
+            bottom: -10%;
+            left: -10%;
+            animation-delay: 3s;
+        }
+
+        @keyframes floatingGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 40px) scale(1.15); }
+        }
+
+        /* شريط التنقل العلوي الفاخر */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--bg-nav);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .controls-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-toggle {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        [data-theme="light"] .btn-toggle {
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        .btn-toggle:hover {
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        /* قسم الواجهة الرئيسية (Hero Section) */
+        .hero {
+            padding: 160px 24px 100px 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+            line-height: 1.25;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            opacity: 0.95;
+            background: linear-gradient(120deg, var(--text-main) 30%, var(--primary-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p.desc {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            text-align: justify;
+            text-align-last: center;
+        }
+
+        /* تنسيق الأقسام والعناوين الرئيسية */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 80px 24px 40px 24px;
+            position: relative;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* قسم الخدمات - نظام البطاقات الزجاجية الحديثة */
+        .services-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 35px 30px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.05), rgba(217, 70, 239, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 240, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+            width: max-content;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* قسم لماذا نحن */
+        .why-us-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .why-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        [data-theme="light"] .why-card {
+            background: rgba(0, 0, 0, 0.01);
+        }
+
+        .why-card:hover {
+            border-color: var(--secondary-neon);
+        }
+
+        .why-card i {
+            font-size: 1.4rem;
+            color: var(--primary-neon);
+        }
+
+        .why-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        /* قسم قنوات الاتصال الحديثة والتواصل الاجتماعي */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto 100px auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-btn i {
+            font-size: 1.4rem;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #128c7e, #25d366);
+        }
+
+        .btn-instagram {
+            background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+        }
+
+        .btn-group-chat {
+            background: linear-gradient(135deg, #007ah7, #00a2ed);
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        /* الفوتر المتكامل والأنيق */
+        footer {
+            border-top: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 40px 24px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-content p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .developer-credit {
+            font-size: 0.85rem !important;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .developer-credit span {
+            font-weight: 800;
+            color: var(--primary-neon);
+        }
+
+        /* حركات التمرير والظهور الذكي (Fade Up Animation) */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* مرونة وثبات التصميم على شاشات الهواتف الذكية */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero .subtitle { font-size: 1.3rem; }
+            .hero p.desc { font-size: 1rem; text-align: justify; }
+            .section-title { font-size: 1.8rem; margin: 60px 24px 30px 24px; }
+            .contact-btn { padding: 15px 24px; font-size: 0.95rem; }
+            .nav-container { padding: 15px 20px; }
+            .logo { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الخلفية التفاعلية الهادئة وموجات الإضاءة المدمجة -->
+    <div class="bg-glow-container">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+    </div>
+
+    <!-- شريط القيادة والتحكم العلوي -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <span lang="ar">الأنيق فون للجوالات</span>
+                <span lang="en">Elegant Phone Mobile</span>
+            </div>
+            <div class="controls-group">
+                <button class="btn-toggle" onclick="toggleLanguage()" aria-label="Toggle Language">
+                    <i class="fa-solid fa-globe"></i>
+                    <span lang="ar">English</span>
+                    <span lang="en">العربية</span>
+                </button>
+                <button class="btn-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- الواجهة الرئيسية والتعريف الفاخر للشركة -->
+    <section class="hero fade-up">
+        <h1 lang="ar">الأنيق فون للجوالات</h1>
+        <h1 lang="en">Elegant Phone</h1>
+        
+        <div class="subtitle" lang="ar">حلول تقنية متكاملة للهواتف الذكية والخدمات الرقمية</div>
+        <div class="subtitle" lang="en">Integrated Tech Solutions for Smartphones & Digital Services</div>
+        
+        <p class="desc" lang="ar">
+            محلنا الرائد يقدم حزمة متكاملة ومبتكرة من الخدمات الرقمية الفاخرة المخصصة لعالم الاتصالات؛ نتميز بتوفير أحدث الهواتف الذكية مع باقة ممتازة من الإكسسوارات الأصلية، بجانب ريادتنا في تركيب لواصق الهيدروجين فائقة الحماية، وصيانة الأجهزة بدقة متناهية عبر معالجة الأعطال البرمجية المعقدة، فك الشفرات، ضبط وتكوين الشبكات، ترقية وتحديث الأنظمة وتحسين أداء الهواتف لضمان تجربة مستخدم فائقة السرعة والتوافق التام مع متطلبات العصر.
+        </p>
+        <p class="desc" lang="en">
+            Our premium boutique offers an innovative ecosystem of advanced tech services tailored for smartphones. We specialize in presenting the latest high-end devices and original accessories, deploying state-of-the-art hydrogel screen protectors, and delivering precision-driven hardware maintenance. We excel in software troubleshooting, system flashing, advanced network configuration, and overall device performance optimization to guarantee peak execution speed.
+        </p>
+    </section>
+
+    <!-- قسم الخدمات التقنية السبع الأساسية -->
+    <h2 class="section-title fade-up">
+        <span lang="ar">خدماتنا الاحترافية</span>
+        <span lang="en">Our Professional Services</span>
+    </h2>
+
+    <section class="services-grid">
+        <!-- الخدمة 1 -->
+        <div class="card fade-up">
+            <div class="card-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            <h3 lang="ar">بيع الجوالات</h3>
+            <h3 lang="en">Smartphone Sales</h3>
+            <p lang="ar">نوفر باقة شاملة من أحدث الهواتف الذكية والاصدارات العالمية المعتمدة وبضمانات حقيقية تناسب طموحاتك.</p>
+            <p lang="en">Offering an array of the latest global smartphones and certified releases with trusted genuine warranties.</p>
+        </div>
+
+        <!-- الخدمة 2 -->
+        <div class="card fade-up">
+            <div class="card-icon"><i class="fa-solid fa-headphones"></i></div>
+            <h3 lang="ar">إكسسوارات الهواتف</h3>
+            <h3 lang="en">Premium Accessories</h3>
+            <p lang="ar">تشكيلة واسعة وفاخرة من الملحقات الأصلية من سماعات، شواحن وحواف حماية تمنح جهازك الفخامة والأمان.</p>
+            <p lang="en">A select curation of genuine accessories, audio gear, and elite cases that enhance durability and style.</p>
+        </div>
+
+        <!-- الخدمة 3 -->
+        <div class="card fade-up">
+            <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 lang="ar">لواصق هيدروجين</h3>
+            <h3 lang="en">Hydrogel Protectors</h3>
+            <p lang="ar">حماية ثورية مرنة بتقنية الهيدروجين الحديثة المقاومة للصدمات والخدوش، مفصلة خصيصاً لكافة أنواع الشاشات.</p>
+            <p lang="en">Revolutionary shock-absorbent hydrogel screen protection tailored meticulously for all display formats.</p>
+        </div>
+
+        <!-- الخدمة 4 -->
+        <div class="card fade-up">
+            <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+            <h3 lang="ar">برمجة الجوالات</h3>
+            <h3 lang="en">Phone Programming</h3>
+            <p lang="ar">تثبيت الأنظمة الرسمية، فك التشفير الدولي، معالجة الثغرات البرمجية وحل مشاكل الإقلاع بكفاءة مطلقة.</p>
+            <p lang="en">Flashing official OS updates, global decoding, software debugging, and boot issue resolution with absolute stability.</p>
+        </div>
+
+        <!-- الخدمة 5 -->
+        <div class="card fade-up">
+            <div class="card-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+            <h3 lang="ar">صيانة متخصصة</h3>
+            <h3 lang="en">Specialized Repair</h3>
+            <p lang="ar">تشخيص وإصلاح المكونات الصلبة الدقيقة وتغيير الشاشات والقطع التالفة ببدائل أصلية ومهندسين خبراء.</p>
+            <p lang="en">Hardware diagnostics, micro-soldering, and screen replacements utilizing premium grade parts by certified tech engineers.</p>
+        </div>
+
+        <!-- الخدمة 6 -->
+        <div class="card fade-up">
+            <div class="card-icon"><i class="fa-solid fa-signal"></i></div>
+            <h3 lang="ar">ضبط الشبكات</h3>
+            <h3 lang="en">Network Configuration</h3>
+            <p lang="ar">تهيئة إعدادات البيانات والإنترنت، وتفعيل وتصحيح التغطية للحصول على أقصى سرعة اتصال ممكنة.</p>
+            <p lang="en">Advanced cellular data optimization and carrier network configuring for ultimate signal strength and bandwidth speed.</p>
+        </div>
+
+        <!-- الخدمة 7 -->
+        <div class="card fade-up">
+            <div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
+            <h3 lang="ar">خدمات تقنية متقدمة</h3>
+            <h3 lang="en">Advanced Tech Services</h3>
+            <p lang="ar">توليفة ذكية من حلول تحسين كفاءة المعالجة، استعادة البيانات المفقودة، وفحص الأنظمة الشامل.</p>
+            <p lang="en">A sophisticated spectrum of processing optimization solutions, secure data recovery, and full system audits.</p>
+        </div>
+    </section>
+
+    <!-- قسم مزايا المتجر الأساسية -->
+    <h2 class="section-title fade-up">
+        <span lang="ar">لماذا محل الأنيق فون؟</span>
+        <span lang="en">Why Choose Elegant Phone?</span>
+    </h2>
+
+    <section class="why-us-grid">
+        <div class="why-card fade-up">
+            <i class="fa-solid fa-award"></i>
+            <div>
+                <h4 lang="ar">خبرة تقنية</h4>
+                <h4 lang="en">Tech Experience</h4>
+            </div>
+        </div>
+        <div class="why-card fade-up">
+            <i class="fa-solid fa-gem"></i>
+            <div>
+                <h4 lang="ar">جودة موثوقة</h4>
+                <h4 lang="en">Trusted Quality</h4>
+            </div>
+        </div>
+        <div class="why-card fade-up">
+            <i class="fa-solid fa-headset"></i>
+            <div>
+                <h4 lang="ar">دعم فني مستمر</h4>
+                <h4 lang="en">Technical Support</h4>
+            </div>
+        </div>
+        <div class="why-card fade-up">
+            <i class="fa-solid fa-bolt"></i>
+            <div>
+                <h4 lang="ar">سرعة ودقة</h4>
+                <h4 lang="en">Speed & Precision</h4>
+            </div>
+        </div>
+        <div class="why-card fade-up">
+            <i class="fa-solid fa-lightbulb"></i>
+            <div>
+                <h4 lang="ar">حلول حديثة</h4>
+                <h4 lang="en">Modern Solutions</h4>
+            </div>
+        </div>
+        <div class="why-card fade-up">
+            <i class="fa-solid fa-layer-group"></i>
+            <div>
+                <h4 lang="ar">توافق مع أحدث التقنيات</h4>
+                <h4 lang="en">Latest Tech Compatibility</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم قنوات الاتصال والتواصل المباشر -->
+    <h2 class="section-title fade-up">
+        <span lang="ar">مركز التواصل الفوري</span>
+        <span lang="en">Instant Contact Center</span>
+    </h2>
+
+    <section class="contact-container fade-up">
+        <!-- واتساب مباشر 1 -->
+        <a href="https://wa.me/967775463828" target="_blank" class="contact-btn btn-whatsapp">
+            <span lang="ar"><i class="fa-brands fa-whatsapp"></i> واتساب مباشر (الإدارة)</span>
+            <span lang="en"><i class="fa-brands fa-whatsapp"></i> Direct WhatsApp (Admin)</span>
+            <i class="fa-solid fa-arrow-left" lang="ar"></i>
+            <i class="fa-solid fa-arrow-right" lang="en"></i>
+        </a>
+
+        <!-- واتساب مباشر 2 -->
+        <a href="https://wa.me/967783214548" target="_blank" class="contact-btn btn-whatsapp">
+            <span lang="ar"><i class="fa-brands fa-whatsapp"></i> واتساب مباشر (الدعم والخدمات)</span>
+            <span lang="en"><i class="fa-brands fa-whatsapp"></i> Direct WhatsApp (Support)</span>
+            <i class="fa-solid fa-arrow-left" lang="ar"></i>
+            <i class="fa-solid fa-arrow-right" lang="en"></i>
+        </a>
+
+        <!-- إنستغرام -->
+        <a href="https://www.instagram.com/elegant.phone1?igsh=MWs5N3Rjb3czNGthYw==" target="_blank" class="contact-btn btn-instagram">
+            <span lang="ar"><i class="fa-brands fa-instagram"></i> الحساب الرسمي على إنستغرام</span>
+            <span lang="en"><i class="fa-brands fa-instagram"></i> Official Instagram Account</span>
+            <i class="fa-solid fa-arrow-left" lang="ar"></i>
+            <i class="fa-solid fa-arrow-right" lang="en"></i>
+        </a>
+
+        <!-- مجموعة واتساب 1 -->
+        <a href="https://chat.whatsapp.com/FaHrW88VGJZCngkvug3UJF" target="_blank" class="contact-btn btn-group-chat">
+            <span lang="ar"><i class="fa-solid fa-users"></i> الانضمام إلى مجتمع واتساب (المجموعة 1)</span>
+            <span lang="en"><i class="fa-solid fa-users"></i> Join WhatsApp Community (Group 1)</span>
+            <i class="fa-solid fa-arrow-left" lang="ar"></i>
+            <i class="fa-solid fa-arrow-right" lang="en"></i>
+        </a>
+
+        <!-- مجموعة واتساب 2 -->
+        <a href="https://chat.whatsapp.com/Jgp54n9nRaULb4jqRvWmyH" target="_blank" class="contact-btn btn-group-chat">
+            <span lang="ar"><i class="fa-solid fa-users"></i> الانضمام إلى مجتمع واتساب (المجموعة 2)</span>
+            <span lang="en"><i class="fa-solid fa-users"></i> Join WhatsApp Community (Group 2)</span>
+            <i class="fa-solid fa-arrow-left" lang="ar"></i>
+            <i class="fa-solid fa-arrow-right" lang="en"></i>
+        </a>
+    </section>
+
+    <!-- الفوتر الرسمي -->
+    <footer>
+        <div class="footer-content">
+            <p lang="ar">© الأنيق فون للجوالات — جميع الحقوق محفوظة</p>
+            <p lang="en">© Elegant Phone Mobile — All Rights Reserved</p>
+            <p class="developer-credit">
+                <span lang="ar">تصميم وتطوير: <span>SAEED SOFT</span></span>
+                <span lang="en">Designed & Developed by: <span>SAEED SOFT</span></span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- محرك التفاعلات الذكي (JavaScript Vanilla) -->
+    <script>
+        // دالة تبديل اللغات لتعمل بسلاسة فائقة وسرعة محلياً
+        function toggleLanguage() {
+            const htmlTag = document.documentElement;
+            if (htmlTag.getAttribute('lang') === 'ar') {
+                htmlTag.setAttribute('lang', 'en');
+                htmlTag.setAttribute('dir', 'ltr');
+                localStorage.setItem('lang', 'en');
+            } else {
+                htmlTag.setAttribute('lang', 'ar');
+                htmlTag.setAttribute('dir', 'rtl');
+                localStorage.setItem('lang', 'ar');
+            }
+        }
+
+        // دالة تبديل المظهر بين الداكن والفاتح متوافقة مع تفضيلات المتصفح
+        function toggleTheme() {
+            const htmlTag = document.documentElement;
+            const currentTheme = htmlTag.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            htmlTag.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // استعادة التفضيلات المخزنة للمستخدم مسبقاً فور تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('lang');
+            const savedTheme = localStorage.getItem('theme');
+            
+            if (savedLang) {
+                document.documentElement.setAttribute('lang', savedLang);
+                document.documentElement.setAttribute('dir', savedLang === 'ar' ? 'rtl' : 'ltr');
+            }
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+
+            // تطبيق حركات التمرير والظهور الفاخر للنصوص عبر تقنية الـ Intersection Observer الحديثة السريعة
+            const fadeElements = document.querySelectorAll('.fade-up');
+            const appearanceOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const appearanceObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // إيقاف المراقبة بعد الظهور لتحسين الأداء
+                    }
+                });
+            }, appearanceOptions);
+
+            fadeElements.forEach(element => {
+                appearanceObserver.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
